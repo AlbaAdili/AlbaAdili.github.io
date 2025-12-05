@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alba Adili | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Alba Adili, Master's student in Computer Science specialising in AI, web development and data-driven systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" 
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='70' font-size='70'%3EA%3C/text%3E%3C/svg%3E">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Fix: hide mobile nav on desktop */
+#mobileNav {
+  display: none;
+}
+
+/* Show mobile nav only when menu opened on small screens */
+@media (max-width: 780px) {
+  #mobileNav {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f5fa;
+      --text: #2b2b2b;
+      --muted: #777777;
+      --accent: #e8a6b4;
+      --accent-soft: #ffe4ea;
+      --accent-2: #c7b9ff;
+      --border-soft: #efeaf7;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --nav-height: 72px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #fdf9ff 40%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout helpers */
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Navbar */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(232, 166, 180, 0.18);
+    }
+
+    .nav {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 20% 20%, #ffe4ea, #c7b9ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .nav-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .nav-tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-size: 0.85rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(232, 166, 180, 0.7);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 10px 24px rgba(232, 166, 180, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta span {
+      font-size: 1.05rem;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: #fff7fa;
+      box-shadow: 0 14px 32px rgba(232, 166, 180, 0.4);
+    }
+
+    /* Mobile nav */
+
+    .nav-menu-btn {
+      display: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.4rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-menu-btn {
+        display: block;
+      }
+
+      .nav-menu-open .nav-links-mobile {
+        max-height: 280px;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links-mobile {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid rgba(232, 166, 180, 0.22);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem 1.25rem;
+        font-size: 0.95rem;
+        max-height: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: max-height 0.22s ease, opacity 0.22s ease;
+      }
+
+      .nav-links-mobile a {
+        padding: 0.4rem 0;
+      }
+
+      .nav-links-mobile button {
+        margin-top: 0.5rem;
+        width: fit-content;
+      }
+    }
+
+    /* Hero */
+
+    #hero {
+      padding-top: 4rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(231, 151, 180, 0.08);
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 3vw + 1.2rem, 3rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      padding: 0 0.25rem;
+    }
+
+    .hero-highlight::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.12rem;
+      height: 0.65em;
+      background: rgba(232, 166, 180, 0.35);
+      border-radius: 14px;
+      z-index: -1;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-primary {
+      border: none;
+      cursor: pointer;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(232, 166, 180, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 16px 40px rgba(232, 166, 180, 0.7);
+    }
+
+    .btn-secondary {
+      border-radius: var(--radius-pill);
+      padding: 0.7rem 1.4rem;
+      border: 1px solid rgba(231, 151, 180, 0.6);
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fff7fa;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(232, 166, 180, 0.36);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.2rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-meta span::before {
+      content: "✽";
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 1.9rem 1.7rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-size: 0.72rem;
+      margin-bottom: 1.2rem;
+      color: #b35f74;
+      font-weight: 500;
+    }
+
+    .hero-tag-pill span {
+      font-size: 0.8rem;
+    }
+
+    .hero-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-role {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat-card {
+      background: #fdf9ff;
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.18rem;
+    }
+
+    .hero-stat-value {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .hero-badge-floating {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 0.55rem 0.9rem;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      border: 1px solid rgba(199, 185, 255, 0.6);
+      font-size: 0.75rem;
+      box-shadow: 0 12px 32px rgba(162, 150, 255, 0.4);
+    }
+
+    .hero-badge-floating strong {
+      font-size: 0.78rem;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(232, 166, 180, 0.13), transparent 55%),
+                  radial-gradient(circle at 100% 0, rgba(199, 185, 255, 0.24), transparent 60%);
+      opacity: 0.85;
+      z-index: -1;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #hero {
+        padding-top: 3rem;
+      }
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .about-text p + p {
+      margin-top: 1rem;
+    }
+
+    .about-highlights {
+      margin-top: 1.6rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .about-highlight-pill {
+      font-size: 0.8rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.03);
+    }
+
+    .about-highlight-pill span {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .about-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 1.4rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.04);
+      font-size: 0.85rem;
+    }
+
+    .about-card-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .about-card-taglist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .about-tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: #f7f5fa;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-highlights {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .skill-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.2rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.03);
+      font-size: 0.9rem;
+    }
+
+    .skill-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-items {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Experience */
+
+    .timeline {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .timeline-item {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.3rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.03);
+      font-size: 0.88rem;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-role {
+      font-weight: 600;
+    }
+
+    .timeline-location {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .timeline-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .timeline-body ul {
+      margin-left: 1rem;
+      margin-top: 0.4rem;
+      list-style: disc;
+    }
+
+    .timeline-body li + li {
+      margin-top: 0.2rem;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.3rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .project-title {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .project-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .project-tag {
+      padding: 0.28rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: #f7f5fa;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .project-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Education */
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+
+    .edu-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.3rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.03);
+      font-size: 0.85rem;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-institution {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+
+    .edu-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: #f7f5fa;
+    }
+
+    @media (max-width: 900px) {
+      .education-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Contact */
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 1.7rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.04);
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .contact-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-detail span {
+      font-size: 1rem;
+    }
+
+    .social-links {
+      margin-top: 1.1rem;
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .social-links a {
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: #fdfbff;
+      font-size: 0.8rem;
+    }
+
+    .social-links a:hover {
+      border-color: rgba(232, 166, 180, 0.9);
+      box-shadow: 0 10px 26px rgba(232, 166, 180, 0.4);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 2rem 0 1.4rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Tiny decorative dots */
+
+    .soft-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(232, 166, 180, 0.5);
+      filter: blur(0.2px);
+    }
+
+    .soft-dot.dot-1 {
+      top: 2.5rem;
+      left: 8%;
+    }
+
+    .soft-dot.dot-2 {
+      top: 40%;
+      right: 6%;
+      background: rgba(199, 185, 255, 0.6);
+    }
+
+    .soft-dot.dot-3 {
+      bottom: 6%;
+      left: 12%;
+      background: rgba(232, 166, 180, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <div class="logo-circle">A</div>
+        <div class="nav-brand-text">
+          <span class="nav-name">Alba Adili</span>
+          <span class="nav-tagline">CS · AI · Web</span>
+        </div>
+      </div>
+      <div class="nav-menu">
+        <nav class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <span>✉</span> Let’s talk
+        </button>
+        <button class="nav-menu-btn" aria-label="Toggle navigation" onclick="toggleMenu()">
+          ☰
+        </button>
+      </div>
+    </div>
+    <!-- mobile dropdown -->
+    <div class="nav-links-mobile" id="mobileNav">
+      <a href="#hero" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#skills" onclick="closeMenu()">Skills</a>
+      <a href="#experience" onclick="closeMenu()">Experience</a>
+      <a href="#projects" onclick="closeMenu()">Projects</a>
+      <a href="#education" onclick="closeMenu()">Education</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); closeMenu();">
+        <span>✉</span> Let’s talk
+      </button>
+    </div>
+  </header>
+
+  <!-- Tiny decorative dots -->
+  <div class="soft-dot dot-1"></div>
+  <div class="soft-dot dot-2"></div>
+  <div class="soft-dot dot-3"></div>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <div class="badge-dot"></div>
+          Master’s student · Computer Science · Switzerland
+        </div>
+        <h1 class="hero-title">
+          Building <span class="hero-highlight">intelligent & elegant</span> digital experiences.
+        </h1>
+        <p class="hero-subtitle">
+          I’m Alba, a Computer Science Master’s student working at the intersection of
+          <strong>AI, web development, and data-driven systems</strong>. I enjoy turning complex ideas
+          into clean, user-friendly applications.
+        </p>
+        <div class="hero-actions">
+          <a href="Alba_Adili_CV.pdf" class="btn-primary" target="_blank" rel="noopener">
+            View CV <span>↗</span>
+          </a>
+          <button class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+            See projects
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span>Swiss Joint MSc in Computer Science (BeNeFri)</span>
+          <span>AI·ML · Web · Backend</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-card">
+          <div class="hero-gradient"></div>
+          <div class="hero-tag-pill">
+            <span>✦</span> Tech + Creativity
+          </div>
+          <h2 class="hero-name">Alba Adili</h2>
+          <p class="hero-role">Master’s Student · AI & Software Systems</p>
+
+          <div class="hero-stats">
+            <div class="hero-stat-card">
+              <div class="hero-stat-label">Focus</div>
+              <div class="hero-stat-value">AI, Web, Data</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-label">Based in</div>
+              <div class="hero-stat-value">Switzerland</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-label">Current role</div>
+              <div class="hero-stat-value">MSc CS · Research</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-label">Interests</div>
+              <div class="hero-stat-value">GenAI, Distributed AI</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <p class="section-subtitle">who i am & what i care about</p>
+
+      <div class="about-grid">
+        <div>
+          <div class="about-text">
+            <p>
+              I’m a motivated and detail-oriented Computer Science student currently enrolled in the
+              Swiss Joint Master of Science in Computer Science (BeNeFri) with the University of Bern
+              as my home university.
+            </p>
+            <p>
+              My background combines practical web development, Java backend engineering, and research
+              in AI-driven systems. I enjoy working across the full stack: from designing interfaces and
+              building APIs to training models and visualising data.
+            </p>
+            <p>
+              I value clarity, aesthetics, and impact — whether it’s writing clean code, designing a
+              dashboard, or exploring how AI can support real-world decision making.
+            </p>
+          </div>
+          <div class="about-highlights">
+            <div class="about-highlight-pill">
+              <span>★</span> Swiss Joint MSc in CS (BeNeFri)
+            </div>
+            <div class="about-highlight-pill">
+              <span>★</span> GPA 9.68/10 in BSc
+            </div>
+            <div class="about-highlight-pill">
+              <span>★</span> AI-driven air quality research
+            </div>
+            <div class="about-highlight-pill">
+              <span>★</span> Web · Backend · ML
+            </div>
+          </div>
+        </div>
+
+        <aside class="about-card">
+          <div class="about-card-title">Currently exploring</div>
+          <p>
+            In my Master’s I focus on topics like:
+          </p>
+          <div class="about-card-taglist">
+            <span class="about-tag">Computer Vision</span>
+            <span class="about-tag">Data Science</span>
+            <span class="about-tag">Generative AI Systems</span>
+            <span class="about-tag">Big Data Infrastructures</span>
+            <span class="about-tag">Pattern Recognition</span>
+            <span class="about-tag">Fuzzy Sets & Systems</span>
+          </div>
+          <p style="margin-top: 1rem;">
+            I’m especially interested in how <strong>AI models</strong> and <strong>human-centered design</strong>
+            can work together to create tools that feel both powerful and intuitive.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">tools & technologies i work with</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-title">Programming</div>
+          <div class="skill-items">
+            Python · Java · C# · PHP · JavaScript
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Frameworks & Web</div>
+          <div class="skill-items">
+            ASP.NET · Spring Boot · Laravel · React · Flask · HTML · CSS · Tailwind · REST · GraphQL
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Databases</div>
+          <div class="skill-items">
+            MySQL · PostgreSQL · MongoDB
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">AI & ML</div>
+          <div class="skill-items">
+            TensorFlow · Keras · Scikit-learn · LSTM · Federated Learning · Pandas · NumPy
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Cloud & Dev</div>
+          <div class="skill-items">
+            Git · AWS · Google Cloud · CI/CD basics
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Soft skills</div>
+          <div class="skill-items">
+            Communication · Writing · Visual design sense · Teamwork · Detail-oriented
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-subtitle">where i’ve been building & learning</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+                <div class="timeline-role">Research Intern · AI-Driven Air Quality</div>
+                <div class="timeline-location">Max van der Stoel Institute · Tetovo</div>
+              </div>
+              <div class="timeline-date">Jan 2025 – Jun 2025</div>
+              </div>
+              
+              <div class="timeline-body">
+                <ul>
+                  <li>Conducting research on AI-driven air pollution forecasting and monitoring systems.</li>
+                  <li>Building predictive models using real-time sensor data from nine professional environmental sensors deployed in Tetovo.</li>
+                  <li>Designing interactive visualization dashboards on Google Cloud to visualise environmental and meteorological trends.</li>
+                  <li>Applying machine learning and federated learning techniques to enable privacy-aware, distributed forecasting.</li>
+                  <li>Contributing to the project <strong>“Assessing the Nexus Between Air Pollution and Human Mobility in the City of Tetovo” (2025)</strong>, analyzing mobility and environmental correlations.</li>
+                  <li><strong>Outcome:</strong> Manuscript in preparation for submission to IEEE Access (ongoing).</li>
+                </ul>
+              
+                <a href="https://mvdsi.seeu.edu.mk/projects/air-quality-monitoring/" 
+                   target="_blank" 
+                   class="project-link"
+                   style="margin-top: 0.6rem; display: inline-block;">
+                   More about the project ↗
+                </a>
+              </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Web Developer & Content Creator</div>
+              <div class="timeline-location">Doro’s Premium · Tetovo (On-site)</div>
+            </div>
+            <div class="timeline-date">Sep 2024 – Present</div>
+          </div>
+          <div class="timeline-body">
+            <ul>
+              <li>Designed and developed a multilingual e-commerce website.</li>
+              <li>Implemented responsive layouts and intuitive product pages.</li>
+              <li>Integrated local banking APIs to support secure online payments.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Backend Developer Intern</div>
+              <div class="timeline-location">Moonlight · Remote (Oslo)</div>
+            </div>
+            <div class="timeline-date">Apr 2024 – Oct 2024</div>
+          </div>
+          <div class="timeline-body">
+            <ul>
+              <li>Implemented backend components in Java following clean code and best practices.</li>
+              <li>Optimised MySQL queries to reduce response times.</li>
+              <li>Worked with RESTful APIs and assisted in validating AWS-hosted assets.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Editor-in-Chief · Student Magazine</div>
+              <div class="timeline-location">South East European University · Tetovo</div>
+            </div>
+            <div class="timeline-date">Jan 2023 – Nov 2023</div>
+          </div>
+          <div class="timeline-body">
+            <ul>
+              <li>Led a team of writers and designers for the Euroidea student magazine.</li>
+              <li>Managed content, layout, and communication to increase readership.</li>
+              <li>
+                Read edition: 
+                <a href="https://www.calameo.com/books/007364583610813c56790" 
+                   target="_blank" 
+                   style="color: var(--accent); text-decoration: underline;">
+                   Euroidea No.46 ↗
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">a few things i’m proud of</p>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-title">Distributed Air Quality Prediction · Tetovo</div>
+            <div class="project-tagline">AI, time-series analysis & federated learning for environmental monitoring.</div>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">TensorFlow</span>
+              <span class="project-tag">Federated Learning</span>
+              <span class="project-tag">Dashboards</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>Ongoing research · Manuscript in preparation</span>
+              View details <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-title">Doro’s Premium · E-Commerce Website</div>
+            <div class="project-tagline">Multilingual online shop for coffee capsules with local payment integration.</div>
+            <div class="project-tags">
+              <span class="project-tag">Responsive Design</span>
+              <span class="project-tag">Payment API</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>Role: Web dev & content</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-title">Cybersecurity Hackathon · 1st Place</div>
+            <div class="project-tagline">Ethical hacking, network scanning & penetration testing reporting.</div>
+            <div class="project-tags">
+              <span class="project-tag">Cybersecurity</span>
+              <span class="project-tag">Networking</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>Youth Resource Center · Gostivar</span>
+            <span></span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-title">Various Course & Personal Projects</div>
+            <div class="project-tagline">Exploring computer vision, generative AI systems, pattern recognition & more.</div>
+            <div class="project-tags">
+              <span class="project-tag">GenAI</span>
+              <span class="project-tag">Computer Vision</span>
+              <span class="project-tag">Pattern Recognition</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span>GitHub · Open source</span>
+            <a href="https://github.com/AlbaAdili" class="project-link" target="_blank" rel="noopener">
+              GitHub profile <span>↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">my academic path</p>
+
+      <div class="education-grid">
+        <div class="edu-card">
+          <div class="edu-degree">Swiss Joint Master of Science in Computer Science (BeNeFri)</div>
+          <div class="edu-institution">Home University: University of Bern · Partner Universities: Fribourg & Neuchâtel</div>
+          <div class="edu-meta">2025 – Present · Switzerland</div>
+          <p>Focusing on advanced topics in AI, data-intensive systems, and software engineering.</p>
+          <div class="edu-tags">
+            <span class="edu-tag">Computer Vision</span>
+            <span class="edu-tag">Modeling & Scaling of GenAI Systems</span>
+            <span class="edu-tag">Big Data Infrastructures</span>
+            <span class="edu-tag">Pattern Recognition</span>
+            <span class="edu-tag">Data Science</span>
+            <span class="edu-tag">Software Product Lines</span>
+            <span class="edu-tag">Fuzzy Sets & Systems</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor in Computer Science</div>
+          <div class="edu-institution">South East European University · Tetovo</div>
+          <div class="edu-meta">2021 – 2025 · GPA: 9.68/10</div>
+          <p>
+            Courses included programming, data structures, operating systems, databases, networks,
+            distributed systems, software engineering, project management, and information security.
+          </p>
+          <div class="edu-tags">
+            <span class="edu-tag">Merit-based scholarships (4 years)</span>
+            <span class="edu-tag">Game Development Club</span>
+            <span class="edu-tag">Student Magazine · Art Director</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">let’s work on something together</p>
+
+      <div class="contact-card">
+        <p>
+          I’m always happy to hear about internships, research collaborations, and projects around
+          AI, web development, or data-driven applications.
+        </p>
+        <div class="contact-details">
+          <div class="contact-detail">
+          <div class="contact-detail">
+            <span>📍</span>
+            <span>Switzerland</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/alba-adili-a57233259" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/AlbaAdili" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> · Designed & coded by Alba Adili
+  </footer>
+
+  <script>
+    // mobile nav
+    function toggleMenu() {
+      const nav = document.getElementById("mobileNav");
+      nav.classList.toggle("nav-menu-open");
+    }
+    function closeMenu() {
+      const nav = document.getElementById("mobileNav");
+      nav.classList.remove("nav-menu-open");
+    }
+
+    // current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
